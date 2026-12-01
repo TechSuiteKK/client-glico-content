@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+credentials/
+
+# 開発用の副産物
+.issues/
+.handoff/
+docs/superpowers/
+
+.DS_Store
+node_modules/
+.claude/auth/
