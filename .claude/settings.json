@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "claude-content-platform": {
+      "source": {
+        "source": "github",
+        "repo": "TechSuiteKK/claude-content-platform"
+      },
+      "autoUpdate": true
+    }
+  },
+  "enabledPlugins": {
+    "article-workflow@claude-content-platform": true
+  }
+}
