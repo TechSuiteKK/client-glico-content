@@ -33,13 +33,13 @@
 ## 画像（H2直下・AI生成）
 
 ```html
-<p style="margin:0 0 20px;"><img src="img/（NN_h2-1）.jpg" alt="（画像の内容を1文で）" width="1536" height="1024" style="width:100%;height:auto;display:block;border-radius:8px;"></p>
+<p style="margin:0 0 20px;"><img src="img/（NN_h2-1）.jpg" alt="（画像の内容を1文で）" width="1536" height="（余白を切った後の高さ）" style="width:100%;height:auto;display:block;border-radius:8px;"></p>
 ```
 
-## 商品画像（shop.glico.com の画像＋LPリンク必須）
+## 商品画像（shop.glico.com の画像＋LPリンク必須・横幅いっぱい）
 
 ```html
-<p style="margin:0 0 20px;text-align:center;"><a href="https://shop.glico.com/pages/lp-icreo-spc-bitetsu100"><img src="https://shop.glico.com/cdn/shop/files/（bitetsu_a001.jpg）" alt="（例: 毎日ビテツ キャロット＆アップル・フルーツミックス・オレンジの3種類）" width="1080" height="1080" style="width:100%;max-width:420px;height:auto;display:inline-block;border-radius:8px;"></a></p>
+<p style="margin:0 0 20px;"><a href="https://shop.glico.com/pages/lp-icreo-spc-bitetsu100"><img src="https://shop.glico.com/cdn/shop/files/（bitetsu_a001.jpg）" alt="（例: 毎日ビテツ キャロット＆アップル・フルーツミックス・オレンジの3種類）" width="1080" height="1080" style="width:100%;height:auto;display:block;border-radius:8px;"></a></p>
 ```
 
 ## ハイライト（H3ごとに最大1つ・文単位）
@@ -163,7 +163,7 @@
 </div>
 ```
 
-## ボタン（本文H2・まとめの末尾。FAQには置かない）
+## ボタン（本文H2・まとめの末尾。FAQには置かない。文言・遷移先は SKILL.md の段階表に従う）
 
 ```html
 <div style="margin:36px 0 8px;text-align:center;">
