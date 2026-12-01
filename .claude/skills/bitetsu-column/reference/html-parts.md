@@ -6,6 +6,42 @@
 
 ---
 
+## 記事ファイルの外枠
+
+記事は1つのHTMLファイルにする。プレビュー用の外枠の中に、①Shopifyの「画像」欄・「タイトル」欄に入れる部分（タイトル画像・H1）と、②Shopifyの本文に貼る部分を分けて置く。**Shopifyに貼るのは「本文ここから」〜「本文ここまで」の間だけ。**
+
+```html
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>（記事タイトル）</title>
+<meta name="description" content="（120字前後の記事の説明）">
+<!-- プレビュー用の外枠。Shopifyにはこの<style>は貼らない（本文はすべてインラインstyleで完結） -->
+<style>
+  body { margin: 0; background: #ffffff; color: #333333; font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
+  .preview { max-width: 760px; margin: 0 auto; padding: 24px 16px 80px; }
+</style>
+</head>
+<body>
+<div class="preview">
+
+<!-- ▼ Shopify：アイキャッチ画像欄・タイトル欄に入れる部分（本文には貼らない） -->
+<p style="margin:0 0 20px;"><img src="img/（NN_title）.jpg" alt="（記事タイトル）" width="1536" height="1024" style="width:100%;height:auto;display:block;border-radius:8px;"></p>
+（H1）
+<!-- ▲ ここまで -->
+
+<!-- ▼ Shopify 本文ここから（HTML編集モードで貼り付け）
+  ※ img/ の画像はShopifyの「ファイル」にアップロードし、src をアップロード後のURLに差し替える -->
+（リード文 → 監修者情報 → この記事でわかること → 目次 → 本文H2… → よくある質問 → まとめ → 参考文献 → FAQPage構造化データ）
+<!-- ▲ Shopify 本文ここまで -->
+
+</div>
+</body>
+</html>
+```
+
 ## H1（Shopifyのタイトル欄。プレビュー用）
 
 ```html
