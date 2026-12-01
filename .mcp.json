@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "web-search": {
+      "type": "stdio",
+      "command": "node",
+      "args": [".claude/mcp/web_search_server.js"]
+    }
+  }
+}
