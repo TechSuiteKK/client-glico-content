@@ -6,41 +6,26 @@
 
 ---
 
-## 記事ファイルの外枠
+## 記事ファイルの外枠（確認用モック）
 
-記事は1つのHTMLファイルにする。プレビュー用の外枠の中に、①Shopifyの「画像」欄・「タイトル」欄に入れる部分（タイトル画像・H1）と、②Shopifyの本文に貼る部分を分けて置く。**Shopifyに貼るのは「本文ここから」〜「本文ここまで」の間だけ。**
+記事は1つのHTMLファイルにする。**基準記事（`glico-mockup-html.vercel.app/column-iron-checklist.html`）の外枠をそのまま使う。** 上から、お知らせバー → ヘッダー → パンくず → 本文（`<article class="col-main">`）→ サイドバー（`<aside class="col-side">`）→「読みもの TOPへ戻る」→ ブランドタブ → フッター。
+
+本文の中は、①Shopifyの「画像」欄・「タイトル」欄に入れる部分（タイトル画像・H1）と、②Shopifyの本文に貼る部分に分ける。**Shopifyに貼るのは「本文ここから」〜「本文ここまで」の間だけ。**
 
 ```html
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>（記事タイトル）</title>
-<meta name="description" content="（120字前後の記事の説明）">
-<!-- プレビュー用の外枠。Shopifyにはこの<style>は貼らない（本文はすべてインラインstyleで完結） -->
-<style>
-  body { margin: 0; background: #ffffff; color: #333333; font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif; }
-  .preview { max-width: 760px; margin: 0 auto; padding: 24px 16px 80px; }
-</style>
-</head>
-<body>
-<div class="preview">
-
-<!-- ▼ Shopify：アイキャッチ画像欄・タイトル欄に入れる部分（本文には貼らない） -->
-<p style="margin:0 0 20px;"><img src="img/（NN_title）.jpg" alt="（記事タイトル）" width="1536" height="1024" style="width:100%;height:auto;display:block;border-radius:8px;"></p>
+<p style="margin:0 0 20px;"><img src="img/NN_title.jpg" alt="（記事タイトル）" width="1536" height="864" style="width:100%;height:auto;display:block;border-radius:8px;"></p>
 （H1）
 <!-- ▲ ここまで -->
 
 <!-- ▼ Shopify 本文ここから（HTML編集モードで貼り付け）
   ※ img/ の画像はShopifyの「ファイル」にアップロードし、src をアップロード後のURLに差し替える -->
-（リード文 → 監修者情報 → この記事でわかること → 目次 → 本文H2… → よくある質問 → まとめ → 参考文献 → FAQPage構造化データ）
+（リード文 → 監修者情報 → この記事でわかること → 目次 → 本文H2… → よくある質問 → まとめ → 商品情報② → 参考文献 → FAQPage構造化データ）
 <!-- ▲ Shopify 本文ここまで -->
-
-</div>
-</body>
-</html>
 ```
+
+- パンくず: `ホーム › 読みもの › （記事名）`
+- サイドバー: 目次（H2と一致）＋ 商品情報③。PCのみ表示（960px以下で非表示）
+- 一覧ページ（`index.html`）のカードはタイトル画像・タイトル・タグ「栄養」
 
 ## H1（Shopifyのタイトル欄。プレビュー用）
 
@@ -66,17 +51,16 @@
 <h3 style="margin:36px 0 14px;padding:4px 0 4px 14px;border-left:5px solid #E60014;color:#333333;font-size:1.15rem;font-weight:bold;line-height:1.5;">（見出し）</h3>
 ```
 
-## 画像（H2直下・AI生成）
+## 画像（H2直下・写実写真）
+
+**写実的な写真・16:9（1536×864）・文字なし。** 人物は写さない（手元のみ可）。
 
 ```html
-<p style="margin:0 0 20px;"><img src="img/（NN_h2-1）.jpg" alt="（画像の内容を1文で）" width="1536" height="（余白を切った後の高さ）" style="width:100%;height:auto;display:block;border-radius:8px;"></p>
+<p style="margin:0 0 20px;"><img src="img/NN_h2-1.jpg" alt="（写真に写っているもの）" width="1536" height="864" style="width:100%;height:auto;display:block;border-radius:8px;"></p>
 ```
 
-## 商品画像（shop.glico.com の画像＋LPリンク必須・横幅いっぱい）
-
-```html
-<p style="margin:0 0 20px;"><a href="https://shop.glico.com/pages/lp-icreo-spc-bitetsu100"><img src="https://shop.glico.com/cdn/shop/files/（bitetsu_a001.jpg）" alt="（例: 毎日ビテツ キャロット＆アップル・フルーツミックス・オレンジの3種類）" width="1080" height="1080" style="width:100%;height:auto;display:block;border-radius:8px;"></a></p>
-```
+- アイキャッチ（`NN_title.jpg`）だけは、写真の上に**左側の白カード**で文字を重ねる（タグ→見出し2行→短い赤線→サブコピー）。文字は生成AIに描かせず、画像処理で合成する。
+- 画像内に文字・数字・ロゴ・透かし・商品パッケージを入れない。
 
 ## ハイライト（H3ごとに最大1つ・文単位）
 
@@ -200,16 +184,57 @@
 </div>
 ```
 
-## ボタン（本文H2・まとめの末尾。FAQには置かない。文言・遷移先は SKILL.md の段階表に従う）
+## 商品情報①（記事中。「食事で足りない分を補う」節の末尾に1つ）
+
+**本文中の商品ボタンは作らない。** 商品の情報はこのブロックと②③だけに置く。
 
 ```html
-<div style="margin:36px 0 8px;text-align:center;">
-  <p style="margin:0 0 10px;font-size:14px;font-weight:bold;color:#E60014;">＼ （短い説明） ／</p>
-  <a href="（遷移先URL）" style="display:inline-block;position:relative;box-sizing:border-box;width:100%;max-width:400px;padding:16px 48px;background:#E60014;color:#ffffff;font-size:16px;font-weight:bold;line-height:1.5;text-decoration:none;border-radius:999px;box-shadow:2px 4px 0 #C8C8C8;">（ボタン文言）<span style="position:absolute;right:24px;top:50%;width:9px;height:9px;margin-top:-5px;border-top:2px solid #ffffff;border-right:2px solid #ffffff;transform:rotate(45deg);"></span></a>
+<div style="margin:28px 0 12px;border:1px solid #F2C9CF;border-radius:10px;overflow:hidden;background:#ffffff;">
+  <p style="margin:0;background:#FDF0F2;color:#C8102E;font-size:13px;font-weight:bold;padding:8px 16px;">グリコダイレクトショップの商品</p>
+  <div style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:18px;">
+    <a href="https://shop.glico.com/products/gh-6718151" style="flex:0 0 230px;max-width:100%;"><img src="img/bitetsu-packs.jpg" alt="毎日ビテツ（オレンジ・キャロット＆アップル・フルーツミックス）" width="560" height="258" style="width:100%;height:auto;display:block;"></a>
+    <div style="flex:1;min-width:220px;">
+      <p style="margin:0 0 4px;font-size:12px;color:#666666;">栄養機能食品（鉄・亜鉛）</p>
+      <p style="margin:0 0 8px;font-size:18px;font-weight:bold;color:#333333;">毎日ビテツ（100mL）</p>
+      <p style="margin:0 0 8px;font-size:14px;line-height:1.8;color:#333333;">1本（100mL）で、1日分※の鉄（7.5mg）と亜鉛（10.0mg）、葉酸240μgが摂れる飲みきりサイズのドリンクです。味はオレンジ・キャロット＆アップル・フルーツミックスの3種類です。</p>
+      <p style="margin:0 0 10px;font-size:11px;line-height:1.6;color:#777777;">※1日当たりの摂取目安量（1本）に含まれる量が、栄養素等表示基準値（18歳以上、基準熱量2,200kcal）に占める割合：鉄110%・亜鉛113%</p>
+      <a href="#item" style="font-size:13px;color:#C8102E;">栄養成分・摂取の目安を見る ＞</a>
+    </div>
+  </div>
+  <a href="https://shop.glico.com/products/gh-6719026" style="display:block;max-width:480px;margin:0 auto 18px;padding:0 18px;"><img src="img/bitetsu-trial-bnr.png" alt="まずは1週間おためし！ 7本セット 970円（税込）" width="680" height="202" style="width:100%;height:auto;display:block;"></a>
 </div>
 ```
 
+## 商品情報②（記事末尾・`id="item"`。まとめの後、参考文献の前）
+
+見出し帯・導入文・栄養成分表・栄養機能表示ボックス・価格2プランは**基準記事のブロックをそのまま使う**（記事ごとに文言を変えない）。実物は `.handoff/ref/01.html` の `id="item"` を参照。
+
+- 導入文（固定）: 「食事の見直しを基本にしながら、足りない分を補う選択肢のひとつとして、グリコダイレクトショップでは鉄・亜鉛・葉酸を配合した栄養機能食品「毎日ビテツ」を販売しています。1日1本（100mL）を目安にお飲みください。」
+- 栄養機能表示ボックス（固定。文言を変えない・省略しない）:
+  - 鉄は、赤血球を作るのに必要な栄養素です。
+  - 亜鉛は、味覚を正常に保つのに必要な栄養素です。亜鉛は、皮膚や粘膜の健康維持を助ける栄養素です。亜鉛は、たんぱく質・核酸の代謝に関与して、健康の維持に役立つ栄養素です。
+  - 1日当たりの摂取目安量：1本（100mL）／摂取の方法：1日1本を目安にお飲みください。
+  - 摂取上の注意：本品は、多量摂取により疾病が治癒したり、より健康が増進するものではありません。亜鉛の摂り過ぎは、銅の吸収を阻害するおそれがありますので、過剰摂取にならないよう注意してください。1日の摂取目安量を守ってください。乳幼児・小児は本品の摂取を避けてください。鉄剤やサプリメントを飲んでいる方は、かかりつけの医者の指示に従ってください。
+  - 本品は、特定保健用食品と異なり、消費者庁長官による個別審査を受けたものではありません。食生活は、主食、主菜、副菜を基本に、食事のバランスを。
+- 価格2プラン: おためし7本セット 970円（税込・送料無料）／ 選べる30本セット 初回3,990円（税込・送料無料）。ボタンの高さを枠の下端でそろえる。
+
+## 商品情報③（サイドバー。PCのみ）
+
+```html
+  <div style="margin-top:16px;background:#ffffff;border:1px solid #F2C9CF;border-radius:8px;padding:14px 16px;font-size:13px;">
+   <p style="margin:0 0 8px;font-weight:700;color:#C8102E;">グリコダイレクトショップの商品</p>
+   <a href="https://shop.glico.com/products/gh-6718151"><img src="img/bitetsu-packs.jpg" alt="毎日ビテツ（オレンジ・キャロット＆アップル・フルーツミックス）" width="560" height="258" style="width:100%;height:auto;display:block;"></a>
+   <p style="margin:8px 0 0;font-size:11px;color:#666;">栄養機能食品（鉄・亜鉛）</p>
+   <p style="margin:0 0 4px;font-weight:700;font-size:15px;">毎日ビテツ（100mL）</p>
+   <p style="margin:0 0 10px;color:#333;">おためし7本セット 970円（税込）</p>
+   <a href="https://shop.glico.com/products/gh-6719026" style="display:block;text-align:center;background:#E60014;color:#fff;border-radius:30px;padding:9px;font-weight:700;text-decoration:none;">おためしセットを見る</a>
+   <a href="#item" style="display:block;text-align:center;margin-top:8px;color:#C8102E;font-size:12px;">栄養成分・摂取の目安 ＞</a>
+  </div>
+```
+
 ## よくある質問（質問文をH3に。折りたたみ）
+
+**H2の直後にリード文を置かない。** 見出しの次はすぐ1問目の `<details>`。
 
 ```html
 <details style="border:1px solid #E5E5E5;border-radius:8px;margin:0 0 12px;background:#ffffff;">
