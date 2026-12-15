@@ -39,20 +39,26 @@ description: 江崎グリコ「毎日ビテツ」のコラム記事（Shopify掲
    - 公開先は https://column-draft-preview.vercel.app/ （同じ名前で公開すると上書き）。noindex 付きで、リポジトリの記事ファイルは変えない。記事を修正したら、そのたびに公開し直す。
    - トークンは環境変数か `.env` の `VERCEL_TOKEN`。**チャットに貼らない・ファイルにコミットしない。**
    - URLを知っている人は誰でも見られるため、社内確認用として扱う。
-9. **先方レビュー用サイト（コメント機能付き）**: 記事一式（一覧＋01〜NN）を https://column-draft-2026-12-review.vercel.app/ に公開している（Vercelチーム iwata3、Blobストア `column-draft-2026-12-review-comments`）。先方は本文を選択してコメントし、`history.html` で版ごとの修正内容を見られる。手順は `.claude/skills/review-comments-vercel/SKILL.md`。記事を直したら次の順で更新する（コメントはBlobにあるので消えない）。
+9. **先方確認用モックへの組み込み（コメント機能付き）**: 記事は先方確認用モック https://glico-mockup-html.vercel.app/ の「読みもの」ページ（`with-bitetsu-corner.html`）配下に置く（Vercelチーム iwata3、プロジェクト `glico-mockup-html`、Blobストア `glico-mockup-comments`）。記事01＝`column-iron-checklist.html`、記事02〜＝`column-NN.html`、画像は `img/column/`。先方は本文を選択してコメントし、`history.html` で版ごとの修正内容を見られる。コメント機能の仕組みは `.claude/skills/review-comments-vercel/SKILL.md`。記事を直したら次の順で更新する（コメントはBlobにあるので消えない）。
 
    ```bash
-   bash .claude/skills/bitetsu-column/scripts/build-site.sh          # .handoff/column-draft-2026-12 に組み立て＋コメント機能を組み込み
-   cd .handoff/column-draft-2026-12
-   npx --yes vercel@latest link --yes --project column-draft-2026-12-review --scope iwata3 --token "$VERCEL_TOKEN"   # 新しい環境で初回のみ
-   npx --yes vercel@latest env pull .env.local --yes --token "$VERCEL_TOKEN"                                          # 新しい環境で初回のみ
-   npm install --silent                                                                                                # 新しい環境で初回のみ
-   NODE_USE_ENV_PROXY=1 node tools/snapshot.mjs . --label "第N原稿"   # デプロイ前に版を記録
+   # 1) モックの最新本番ソースを用意する（新しい環境では、最新の本番デプロイのファイルを Vercel API から取得して .handoff/glico-mockup-html に置く）
+   # 2) 記事を組み込む（一覧カードの差し替え・記事ページの追加・コメント機能の組み込み）
+   python3 -I .claude/skills/bitetsu-column/scripts/build-mockup.py .handoff/glico-mockup-html
+   cd .handoff/glico-mockup-html
+   npx --yes vercel@latest link --yes --project glico-mockup-html --scope iwata3 --token "$VERCEL_TOKEN"   # 新しい環境で初回のみ
+   npx --yes vercel@latest env pull .env.local --yes --token "$VERCEL_TOKEN"                              # 新しい環境で初回のみ
+   npm install --silent                                                                                    # 新しい環境で初回のみ
+   NODE_USE_ENV_PROXY=1 node tools/snapshot.mjs . --label "第N原稿（内容）" --dry-run   # 変更ページを確認
+   NODE_USE_ENV_PROXY=1 node tools/snapshot.mjs . --label "第N原稿（内容）"             # デプロイ前に版を記録
    npx --yes vercel@latest deploy --prod --yes --token "$VERCEL_TOKEN"
    ```
 
-   - クラウド環境では Node の fetch がプロキシを通らないため `NODE_USE_ENV_PROXY=1` を付ける。ネットワーク許可に `api.vercel.com`・`vercel.com`・`bl9wddr0xccxic5w.private.blob.vercel-storage.com` が必要。
-   - 記事作成シート（進行管理表「記事作成シート」）の N列「納品URL」には各記事のURL（`…/01.html`〜`…/10.html`）を入れている。
+   - モックには記事以外のページ（バトンドール・LPなど）もある。**必ず最新の本番ソースを土台にする**（古いソースから出すと他ページの修正が戻る）。
+   - 記事01（`column-iron-checklist.html`）は基準記事のため build-mockup.py では上書きしない。記事01を直したときは、同ファイルを手で直す（画像は `img/column/title.jpg`・`h2-N.jpg`）。
+   - クラウド環境では Node の fetch がプロキシを通らないため `NODE_USE_ENV_PROXY=1` を付ける。ネットワーク許可に `api.vercel.com`・`vercel.com`・`hsgoik6hb6qk8nk8.private.blob.vercel-storage.com` が必要。
+   - 記事作成シート（進行管理表「記事作成シート」）の N列「納品URL」には各記事のモックURLを入れている。
+   - 記事だけを並べた別サイト（`build-site.sh` → column-draft-2026-12-review.vercel.app）は 2026-12-15 に作った暫定版。モックに移したため、通常は使わない。
 
 ## 3. 記事の骨組み
 
@@ -343,5 +349,6 @@ H2見出し（と画像）の直後、最初のH3の前に**1段落・80字前�
 | 2026-12-11 | **商品の事実に食物繊維2.2g（難消化性デキストリン由来）・エネルギー・原材料・アレルギー（りんご）を追加**。栄養機能表示の4文言を確定。記事02〜10（9本）を作成し、その過程で判明した点を反映 |
 | 2026-12-11 | **本文H2の画像は内容に合わせて分ける（2つなら2分割・3つなら3分割）。内容が1つで足りるセクションを無理に3分割しない。図には文字を入れる（小さくしない）**／**よくある質問のH2直下にリード文を置かない**／**「特長」ではなく「特徴」と書く**。記事01〜10を修正 |
 | 2026-12-11 | **要件定義書（部分修正）に合わせて型を変更**：①画像をイラストから**写実写真・16:9（1536×864）・文字なし**に。アイキャッチの文字は後から白カードで合成 ②**本文から商品名・商品ボタンを削除**し、商品情報を**①記事中／②記事末尾（id="item"）／③サイドバー**の3か所に集約 ③薬機法ルール（商品名を出さない・症状と商品の距離・効果表現の禁止）を明文化 ④パンくず・サイドバー・「読みもの TOPへ戻る」・フッターの外枠を基準記事に合わせる |
+| 2026-12-15 | **記事02〜10を先方確認用モック（glico-mockup-html）の「読みもの」配下に組み込み**（column-NN.html・img/column/、build-mockup.py）。記事作成シートN列をモックのURLに |
 | 2026-12-15 | **先方要件（商品探し・記事06・記事07/08）の再点検を反映**：貧血テーマでは補う節に「治療目的ではない」旨を書く／①は補うH3の直後（鉄剤・症状H3の直後に置かない）／商品探しは他社名・自社仕様を選び方に混ぜない／「毎日飲むとどうなる」型は公的情報に基づく飲み方の解説にする／「効果的」も使わない。先方レビュー用サイト（コメント機能付き）の手順を追加 |
 | 2026-12-12 | **読点は最小限にする**（並列の「と・や・など」の直後、目的語の「を」の直後には打たない。3つ以上続く文は分ける）。先方指摘を反映 |
