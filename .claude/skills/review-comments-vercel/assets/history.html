@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>修正履歴・コメント履歴</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5f2;color:#222;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;font-size:14px;line-height:1.7}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#666;margin:0 0 20px;font-size:13px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px;align-items:center}
+.bar a,.bar button{border:1px solid #cfcfcf;background:#fff;border-radius:999px;padding:4px 14px;font-size:13px;cursor:pointer;text-decoration:none;color:#222}
+.bar .on{background:#1f2937;color:#fff;border-color:#1f2937}
+.rev{background:#fff;border:1px solid #e3e0d8;border-radius:12px;margin-bottom:22px;overflow:hidden}
+.rev>h2{margin:0;padding:12px 18px;background:#1f2937;color:#fff;font-size:17px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.rev>h2 small{font-weight:400;opacity:.8;font-size:12px}
+.sec{padding:14px 18px;border-top:1px solid #eee}.sec:first-of-type{border-top:0}
+.sec h3{margin:0 0 8px;font-size:14px;color:#444}
+.pg{margin:12px 0 4px;font-weight:700}.pg a{color:#2563eb;font-weight:400;font-size:12px;margin-left:8px}
+.hk{border:1px solid #eee;border-radius:8px;margin:6px 0;overflow:hidden}
+.hk .near{font-size:11px;color:#999;padding:3px 10px;background:#fafafa}
+.bf,.af{padding:6px 10px;white-space:pre-wrap;word-break:break-word}
+.bf{background:#fff5f5}.af{background:#f1fbf4;border-top:1px dashed #e5e5e5}
+.bf b,.af b{font-weight:400;padding:0 1px}.bf b{background:#fecaca;text-decoration:line-through}.af b{background:#bbf7d0}
+.tag{display:inline-block;font-size:11px;border-radius:4px;padding:0 6px;margin-right:6px;background:#eee}
+.tag.d{background:#fecaca}.tag.a{background:#bbf7d0}
+.c{border:1px solid #e5e5e5;border-radius:8px;padding:10px 12px;margin:8px 0}.c.done{background:#fafafa}
+.q{border-left:3px solid #f59e0b;background:#fffbeb;padding:3px 8px;font-size:12px;color:#555;white-space:pre-wrap;word-break:break-all;margin-bottom:6px}
+.t{white-space:pre-wrap;word-break:break-word}.m{font-size:11px;color:#888;margin-top:3px}
+.nt{background:#ecfdf5;border-left:3px solid #34d399;padding:4px 8px;margin-top:6px;white-space:pre-wrap}
+.rep{border-top:1px dashed #ddd;margin-top:6px;padding-top:4px;white-space:pre-wrap}
+.st{font-size:11px;border-radius:999px;padding:0 8px;margin-right:6px}.st.o{background:#fef3c7;color:#92400e}.st.k{background:#d1fae5;color:#065f46}
+.empty{color:#999}
+@media print{.bar{display:none}body{background:#fff}}
+</style></head><body><div class="wrap">
+<h1>修正履歴・コメント履歴</h1>
+<p class="sub">版ごとに「本文の修正内容（前の版との差分）」と「コメントの状況」を蓄積しています。新しい版が上に表示されます。</p>
+<div class="bar" id="bar"></div>
+<div id="root">読み込み中…</div>
+</div>
+<script>
+(function(){
+  var root=document.getElementById('root'),bar=document.getElementById('bar');
+  var filter='all',data={revs:[],comments:[]};
+  function el(t,a,k){var e=document.createElement(t);for(var x in a||{}){if(x==='class')e.className=a[x];else e.setAttribute(x,a[x]);}(k||[]).forEach(function(c){if(c==null)return;e.appendChild(typeof c==='string'?document.createTextNode(c):c)});return e}
+  function fmt(t){var d=new Date(t);return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+  function di(a,b,cls){ // 共通の前後を除いた差分部分を強調
+    var i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;
+    var j=0;while(j<a.length-i&&j<b.length-i&&a[a.length-1-j]===b[b.length-1-j])j++;
+    var s=cls==='bf'?a:b,o=cls==='bf'?b:a;
+    if(!s)return[''];
+    var mid=s.slice(i,s.length-j);
+    if(o.length===0&&!mid)return[s];
+    return[s.slice(0,i),el('b',{},[mid]),s.slice(s.length-j)];
+  }
+  function hunk(h){
+    var box=el('div',{class:'hk'}),n=Math.max(h.before.length,h.after.length);
+    if(h.near)box.appendChild(el('div',{class:'near'},['直前の文：'+h.near]));
+    if(h.before.length&&h.after.length){
+      for(var i=0;i<n;i++){
+        var a=h.before[i]||'',b=h.after[i]||'';
+        if(a)box.appendChild(el('div',{class:'bf'},[el('span',{class:'tag d'},['修正前'])].concat(h.before.length===h.after.length?di(a,b,'bf'):[a])));
+        if(b)box.appendChild(el('div',{class:'af'},[el('span',{class:'tag a'},['修正後'])].concat(h.before.length===h.after.length?di(a,b,'af'):[b])));
+      }
+    }else if(h.before.length){h.before.forEach(function(a){box.appendChild(el('div',{class:'bf'},[el('span',{class:'tag d'},['削除']),a]))})}
+    else{h.after.forEach(function(b){box.appendChild(el('div',{class:'af'},[el('span',{class:'tag a'},['追加']),b]))})}
+    return box;
+  }
+  function card(c){
+    var rv=function(id){var r=data.revs.filter(function(x){return x.id===id})[0];return r?r.label:''};
+    var k=[el('div',{class:'q'},[c.quote]),el('div',{class:'t'},[c.text]),
+      el('div',{class:'m'},[el('span',{class:'st '+(c.resolved?'k':'o')},[c.resolved?'対応済み':'未対応']),c.author+'　'+fmt(c.createdAt)+'　'+c.page+(rv(c.rev)?'　（'+rv(c.rev)+'に記載）':'')])];
+    (c.replies||[]).forEach(function(r){k.push(el('div',{class:'rep'},[r.text+'　— '+r.author+' '+fmt(r.createdAt)]))});
+    if(c.resolved)k.push(el('div',{class:'nt'},['対応内容：'+(c.resolveNote||'（未記入）')+'　— '+(c.resolvedBy||'')+' '+fmt(c.resolvedAt)]));
+    return el('div',{class:'c'+(c.resolved?' done':'')},k);
+  }
+  function render(){
+    root.innerHTML='';bar.innerHTML='';
+    [['all','すべて'],['changes','本文の修正のみ'],['comments','コメントのみ']].forEach(function(f){
+      var b=el('button',{class:filter===f[0]?'on':''},[f[1]]);b.onclick=function(){filter=f[0];render()};bar.appendChild(b)});
+    bar.appendChild(el('a',{href:'/'},['← モック一覧へ']));
+    var revs=data.revs.slice().reverse();
+    // 版に紐づかないコメント（版の記録前に書かれたもの）は最古の版に含める
+    var firstId=data.revs.length?data.revs[0].id:null;
+    function inRev(c){return c.rev||firstId}
+    // 未対応コメント（現在）
+    var open=data.comments.filter(function(c){return !c.resolved});
+    if(filter!=='changes'&&open.length){
+      var s=el('div',{class:'rev'},[el('h2',{},['現在 未対応のコメント　',el('small',{},[open.length+'件'])])]);
+      var sec=el('div',{class:'sec'});open.forEach(function(c){sec.appendChild(card(c))});s.appendChild(sec);root.appendChild(s);
+    }
+    if(!revs.length){root.appendChild(el('p',{class:'empty'},['まだ版の記録がありません。']));return}
+    revs.forEach(function(r){
+      var h=el('div',{class:'rev'},[el('h2',{},[r.label,el('small',{},[fmt(r.createdAt)+(r.baseline?'　最初の版（基準）':'')])])]);
+      if(filter!=='comments'){
+        var s=el('div',{class:'sec'},[el('h3',{},['本文の修正内容（前の版との差分・自動検出）'])]);
+        if(r.baseline)s.appendChild(el('p',{class:'empty'},['この版が基準です。以降の版で、ここからの変更が記録されます。']));
+        else if(!r.changes.length)s.appendChild(el('p',{class:'empty'},['本文の変更はありません。']));
+        (r.changes||[]).forEach(function(c){
+          s.appendChild(el('div',{class:'pg'},[c.title||c.page,el('a',{href:c.page,target:'_blank'},[c.page+' を開く'])]));
+          if(c.added)s.appendChild(el('p',{class:'empty'},['ページを追加しました。']));
+          if(c.removed)s.appendChild(el('p',{class:'empty'},['ページを削除しました。']));
+          (c.hunks||[]).forEach(function(x){s.appendChild(hunk(x))});
+        });
+        h.appendChild(s);
+      }
+      if(filter!=='changes'){
+        var done=data.comments.filter(function(c){return c.resolved&&c.resolvedRev===r.id});
+        var made=data.comments.filter(function(c){return inRev(c)===r.id});
+        var s2=el('div',{class:'sec'},[el('h3',{},['この版で対応済みにしたコメント（'+done.length+'件）'])]);
+        if(!done.length)s2.appendChild(el('p',{class:'empty'},['なし']));
+        done.forEach(function(c){s2.appendChild(card(c))});
+        h.appendChild(s2);
+        var s3=el('div',{class:'sec'},[el('h3',{},['この版を見て寄せられたコメント（'+made.length+'件）'])]);
+        if(!made.length)s3.appendChild(el('p',{class:'empty'},['なし']));
+        made.forEach(function(c){s3.appendChild(card(c))});
+        h.appendChild(s3);
+      }
+      root.appendChild(h);
+    });
+  }
+  Promise.all([fetch('/api/history',{cache:'no-store'}).then(function(r){return r.json()}),fetch('/api/comments',{cache:'no-store'}).then(function(r){return r.json()})])
+    .then(function(a){data.revs=a[0].revisions||[];data.comments=a[1].comments||[];render()})
+    .catch(function(){root.textContent='読み込めませんでした。'});
+})();
+</script></body></html>
