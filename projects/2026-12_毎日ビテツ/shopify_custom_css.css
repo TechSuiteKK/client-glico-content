@@ -1,0 +1,79 @@
+/* Bitetsu column: product buttons
+   Works with both the new HTML (class="bitetsu-btn ...") and the old HTML (no class),
+   because it also matches the two product buttons by href + inline style.
+   Paste into Shopify admin: Online Store > Themes > Customize > Theme settings > Custom CSS */
+
+/* --- common: both buttons --- */
+a.bitetsu-btn,
+a[href="https://shop.glico.com/products/gh-6719026"][style*="border-radius:40px"],
+a[href="https://shop.glico.com/products/gh-6718151"][style*="border-radius:40px"] {
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease !important;
+}
+
+/* Remove theme link underline / bottom line on hover, focus and active */
+a.bitetsu-btn,
+a.bitetsu-btn:visited,
+a.bitetsu-btn:hover,
+a.bitetsu-btn:focus,
+a.bitetsu-btn:active,
+a[href="https://shop.glico.com/products/gh-6719026"][style*="border-radius:40px"],
+a[href="https://shop.glico.com/products/gh-6719026"][style*="border-radius:40px"]:visited,
+a[href="https://shop.glico.com/products/gh-6719026"][style*="border-radius:40px"]:hover,
+a[href="https://shop.glico.com/products/gh-6719026"][style*="border-radius:40px"]:focus,
+a[href="https://shop.glico.com/products/gh-6719026"][style*="border-radius:40px"]:active,
+a[href="https://shop.glico.com/products/gh-6718151"][style*="border-radius:40px"],
+a[href="https://shop.glico.com/products/gh-6718151"][style*="border-radius:40px"]:visited,
+a[href="https://shop.glico.com/products/gh-6718151"][style*="border-radius:40px"]:hover,
+a[href="https://shop.glico.com/products/gh-6718151"][style*="border-radius:40px"]:focus,
+a[href="https://shop.glico.com/products/gh-6718151"][style*="border-radius:40px"]:active {
+  text-decoration: none !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+a.bitetsu-btn:hover,
+a.bitetsu-btn:active,
+a[href="https://shop.glico.com/products/gh-6719026"][style*="border-radius:40px"]:hover,
+a[href="https://shop.glico.com/products/gh-6719026"][style*="border-radius:40px"]:active,
+a[href="https://shop.glico.com/products/gh-6718151"][style*="border-radius:40px"]:hover,
+a[href="https://shop.glico.com/products/gh-6718151"][style*="border-radius:40px"]:active {
+  outline: none !important;
+}
+a.bitetsu-btn::before,
+a.bitetsu-btn::after,
+a[href="https://shop.glico.com/products/gh-6719026"][style*="border-radius:40px"]::before,
+a[href="https://shop.glico.com/products/gh-6719026"][style*="border-radius:40px"]::after,
+a[href="https://shop.glico.com/products/gh-6718151"][style*="border-radius:40px"]::before,
+a[href="https://shop.glico.com/products/gh-6718151"][style*="border-radius:40px"]::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+/* --- primary button (O-tameshi set): red bg / white text --- */
+a.bitetsu-btn--primary:hover,
+a[href="https://shop.glico.com/products/gh-6719026"][style*="border-radius:40px"]:hover {
+  background-color: #C8102E !important;
+  border-color: #C8102E !important;
+  color: #ffffff !important;
+}
+a.bitetsu-btn--primary:active,
+a[href="https://shop.glico.com/products/gh-6719026"][style*="border-radius:40px"]:active {
+  background-color: #A50D26 !important;
+  border-color: #A50D26 !important;
+  color: #ffffff !important;
+}
+
+/* --- outline button (30-bon set): white bg / red text / red border --- */
+a.bitetsu-btn--outline:hover,
+a[href="https://shop.glico.com/products/gh-6718151"][style*="border-radius:40px"]:hover {
+  background-color: #E60014 !important;
+  border-color: #E60014 !important;
+  color: #ffffff !important;
+}
+a.bitetsu-btn--outline:active,
+a[href="https://shop.glico.com/products/gh-6718151"][style*="border-radius:40px"]:active {
+  background-color: #C8102E !important;
+  border-color: #C8102E !important;
+  color: #ffffff !important;
+}

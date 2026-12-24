@@ -19,13 +19,14 @@
 
 <!-- ▼ Shopify 本文ここから（HTML編集モードで貼り付け）
   ※ img/ の画像はShopifyの「ファイル」にアップロードし、src をアップロード後のURLに差し替える -->
-（リード文 → 監修者情報 → この記事でわかること → 目次 → 本文H2… → よくある質問 → まとめ → 商品情報② → 参考文献 → FAQPage構造化データ）
+（リード文 → 監修者情報 → この記事でわかること → 目次 → 本文H2… → よくある質問 → まとめ → 商品情報② → 参考文献 → 注釈 → FAQPage構造化データ）
 <!-- ▲ Shopify 本文ここまで -->
 ```
 
 - パンくず: `ホーム › 読みもの › （記事名）`
 - サイドバー: 目次（H2と一致）＋ 商品情報③。PCのみ表示（960px以下で非表示）
 - 一覧ページ（`index.html`）のカードはタイトル画像・タイトル・タグ「栄養」
+- **Shopifyに貼る本文は全体を `<div style="max-width:760px;margin:0 auto;letter-spacing:0;">` で囲む**（モックの `.col-main` と同じ最大幅760px・中央寄せ・字間0）。囲まないとPCでテーマ幅いっぱいに広がり、テーマの字間指定で文字の間隔が広がる。
 
 ## H1（Shopifyのタイトル欄。プレビュー用）
 
@@ -92,10 +93,10 @@
 ```html
 <div style="border:1px solid #E60014;border-radius:8px;margin:0 0 28px;overflow:hidden;">
   <p style="margin:0;background:#E60014;color:#ffffff;font-size:13px;font-weight:bold;padding:7px 16px;">この記事でわかること</p>
-  <ul style="margin:0;padding:14px 18px 14px 38px;">
-    <li style="color:#E60014;margin:0 0 8px;font-size:15px;line-height:1.8;"><span style="color:#333333;">（結論1）</span></li>
-    <li style="color:#E60014;margin:0 0 8px;font-size:15px;line-height:1.8;"><span style="color:#333333;">（結論2）</span></li>
-    <li style="color:#E60014;margin:0;font-size:15px;line-height:1.8;"><span style="color:#333333;">（結論3）</span></li>
+  <ul style="list-style:disc;margin:0;padding:14px 18px 14px 38px;">
+    <li style="list-style:disc;color:#E60014;margin:0 0 8px;font-size:15px;line-height:1.8;"><span style="color:#333333;">（結論1）</span></li>
+    <li style="list-style:disc;color:#E60014;margin:0 0 8px;font-size:15px;line-height:1.8;"><span style="color:#333333;">（結論2）</span></li>
+    <li style="list-style:disc;color:#E60014;margin:0;font-size:15px;line-height:1.8;"><span style="color:#333333;">（結論3）</span></li>
   </ul>
 </div>
 ```
@@ -105,8 +106,8 @@
 ```html
 <div style="background:#FAFAFA;border:1px solid #E5E5E5;border-radius:8px;margin:0 0 40px;padding:16px 20px;">
   <p style="margin:0 0 8px;font-size:15px;font-weight:bold;color:#333333;">目次</p>
-  <ol style="margin:0;padding-left:1.6em;">
-    <li style="color:#E60014;margin:0 0 6px;font-size:15px;line-height:1.7;"><a href="#（sec1）" style="color:#333333;text-decoration:none;">（H2見出し）</a></li>
+  <ol style="list-style:decimal;margin:0;padding-left:1.6em;">
+    <li style="list-style:decimal;color:#E60014;margin:0 0 6px;font-size:15px;line-height:1.7;"><a href="#（sec1）" style="color:#333333;text-decoration:none;">（H2見出し）</a></li>
     <!-- 最後の li は margin:0 -->
   </ol>
 </div>
@@ -115,13 +116,17 @@
 ## 箇条書き（点が赤）
 
 ```html
-<ul style="margin:0 0 20px;padding-left:1.4em;">
-  <li style="color:#E60014;margin:0 0 8px;font-size:16px;line-height:1.8;"><span style="color:#333333;"><strong>（ラベル）</strong>：（説明）</span></li>
-  <li style="color:#E60014;margin:0;font-size:16px;line-height:1.8;"><span style="color:#333333;">（項目）</span></li>
+<ul style="list-style:disc;margin:0 0 20px;padding-left:1.4em;">
+  <li style="list-style:disc;color:#E60014;margin:0 0 8px;font-size:16px;line-height:1.8;"><span style="color:#333333;"><strong>（ラベル）</strong>：（説明）</span></li>
+  <li style="list-style:disc;color:#E60014;margin:0;font-size:16px;line-height:1.8;"><span style="color:#333333;">（項目）</span></li>
 </ul>
 ```
 
 `li` に赤を付け、中身の `span` で文字色を戻す（点だけが赤になる）。
+
+**Shopifyでは点・番号が消えるため、`ul`/`ol` と `li` の両方に `list-style` をインラインで指定する**（`ul`/`li` は `list-style:disc;`、`ol`/`li` は `list-style:decimal;`、チェックリストは `list-style:none;`）。テーマのCSSが `list-style:none` でリセットするため、指定がないと箇条書きの点・目次の番号が表示されない。
+
+**テーマCSSが `li`・`label` に余白や字間を足すことがあるため、`li` には `padding:0;`（チェックリストは `margin:0;padding:9px 0;`）、チェックリストの `label` には `margin:0;padding:0;letter-spacing:0;` をインラインで付ける。**
 
 ## 表（角丸＋赤枠。すべての表をこの形にする）
 
@@ -166,8 +171,8 @@
 <div style="border:2px solid #E60014;border-radius:8px;margin:0 0 20px;overflow:hidden;">
   <p style="margin:0;background:#E60014;color:#ffffff;font-size:15px;font-weight:bold;padding:10px 16px;">（チェックリスト名）</p>
   <ul style="list-style:none;margin:0;padding:6px 18px;">
-    <li style="padding:9px 0;border-bottom:1px dashed #F3C6CA;"><label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-size:15px;line-height:1.7;color:#333333;"><input type="checkbox" style="flex:0 0 auto;width:20px;height:20px;margin:3px 0 0;accent-color:#E60014;cursor:pointer;"><span>（項目）</span></label></li>
-    <!-- 最後の li は border-bottom なし：<li style="padding:9px 0;"> -->
+    <li style="list-style:none;margin:0;padding:9px 0;border-bottom:1px dashed #F3C6CA;"><label style="display:flex;align-items:flex-start;gap:12px;margin:0;padding:0;cursor:pointer;font-size:15px;line-height:1.7;letter-spacing:0;color:#333333;"><input type="checkbox" style="flex:0 0 auto;width:20px;height:20px;margin:3px 0 0;accent-color:#E60014;cursor:pointer;"><span>（項目）</span></label></li>
+    <!-- 最後の li は border-bottom なし：<li style="list-style:none;margin:0;padding:9px 0;"> -->
   </ul>
 </div>
 ```
@@ -177,9 +182,9 @@
 ```html
 <div style="border:2px solid #E60014;border-radius:8px;margin:0 0 20px;overflow:hidden;">
   <p style="margin:0;background:#E60014;color:#ffffff;font-size:15px;font-weight:bold;padding:10px 16px;">（ボックスの見出し）</p>
-  <ul style="margin:0;padding:14px 18px 14px 38px;">
-    <li style="color:#E60014;margin:0 0 8px;font-size:15px;line-height:1.8;"><span style="color:#333333;">（項目）</span></li>
-    <li style="color:#E60014;margin:0;font-size:15px;line-height:1.8;"><span style="color:#333333;">（項目）</span></li>
+  <ul style="list-style:disc;margin:0;padding:14px 18px 14px 38px;">
+    <li style="list-style:disc;color:#E60014;margin:0 0 8px;font-size:15px;line-height:1.8;"><span style="color:#333333;">（項目）</span></li>
+    <li style="list-style:disc;color:#E60014;margin:0;font-size:15px;line-height:1.8;"><span style="color:#333333;">（項目）</span></li>
   </ul>
 </div>
 ```
@@ -218,6 +223,22 @@
   - 本品は、特定保健用食品と異なり、消費者庁長官による個別審査を受けたものではありません。食生活は、主食、主菜、副菜を基本に、食事のバランスを。
 - 価格2プラン: おためし7本セット 970円（税込・送料無料）／ 選べる30本セット 初回3,990円（税込・送料無料）。ボタンの高さを枠の下端でそろえる。
 
+### 商品情報②の2つのボタン
+
+`class` を付ける（テーマのカスタムCSSでホバー・押下の色を変えるため。`projects/2026-12_毎日ビテツ/shopify_custom_css.css` をテーマ設定のカスタムCSSに貼る）。
+
+```html
+<a class="bitetsu-btn bitetsu-btn--primary" href="https://shop.glico.com/products/gh-6719026" style="margin-top:auto;display:block;text-align:center;padding:13px 10px;border-radius:40px;font-weight:bold;font-size:15px;text-decoration:none;background:#E60014;color:#ffffff;border:2px solid #E60014;">おためしセットを見る</a>
+<a class="bitetsu-btn bitetsu-btn--outline" href="https://shop.glico.com/products/gh-6718151" style="margin-top:auto;display:block;text-align:center;padding:13px 10px;border-radius:40px;font-weight:bold;font-size:15px;text-decoration:none;background:#ffffff;color:#E60014;border:2px solid #E60014;">30本セットを選ぶ</a>
+```
+
+- ホバー・押下の色（テーマのカスタムCSS。インラインstyleでは `:hover` / `:active` を書けないため）:
+  - おためし（赤背景・白文字）: ホバー `#C8102E`／押下 `#A50D26`
+  - 30本（白背景・赤文字・赤枠）: ホバー `#E60014` 背景・白文字／押下 `#C8102E` 背景・白文字
+- テーマがリンクのホバー時に付ける下線・下辺の線（`text-decoration`・`box-shadow`・背景グラデーション・`::before`/`::after`）は同じCSSで消す。
+- **記事HTML自体にも `<style>` ブロックを入れる**（外枠divの直後。`projects/2026-12_毎日ビテツ/shopify_custom_css.css` と同じ内容＋classなしでも `href` と `style*="border-radius:40px"` で一致させる指定）。Shopifyが `<style>` を残す環境なら、テーマのカスタムCSSなしでホバー・押下の色が効く。
+- ボタンのインラインstyleには `text-decoration:none !important;box-shadow:none !important;background-image:none !important;` を入れて、テーマの下辺の線を打ち消す（`<style>` が消されても線は消える）。
+
 ## 商品情報③（サイドバー。PCのみ）
 
 ```html
@@ -236,9 +257,11 @@
 
 **H2の直後にリード文を置かない。** 見出しの次はすぐ1問目の `<details>`。
 
+**ShopifyではテーマCSSに折りたたみの矢印が消されるため、`summary` に `list-style:none;` を付けたうえで、矢印「▶」を `span` で先頭に置く**（開閉で向きは変わらない）。
+
 ```html
 <details style="border:1px solid #E5E5E5;border-radius:8px;margin:0 0 12px;background:#ffffff;">
-  <summary style="cursor:pointer;padding:14px 16px;line-height:1.6;"><h3 style="display:inline;margin:0;padding:0;border:none;font-size:16px;font-weight:bold;color:#333333;"><span style="color:#E60014;">Q.</span> （質問文）</h3></summary>
+  <summary style="list-style:none;cursor:pointer;padding:14px 16px;line-height:1.6;"><span style="display:inline-block;margin:0 8px 0 0;color:#333333;font-size:12px;line-height:1;vertical-align:middle;">▶</span><h3 style="display:inline;margin:0;padding:0;border:none;font-size:16px;font-weight:bold;color:#333333;"><span style="color:#E60014;">Q.</span> （質問文）</h3></summary>
   <div style="padding:12px 16px 16px;border-top:1px solid #F2F2F2;"><p style="margin:0;font-size:15px;line-height:1.8;color:#333333;"><span style="color:#E60014;font-weight:bold;">A.</span> （回答文）</p></div>
 </details>
 ```
@@ -264,8 +287,20 @@
 ```html
 <div style="border:1px solid #E60014;border-radius:8px;margin:48px 0 20px;overflow:hidden;">
   <p style="margin:0;background:#E60014;color:#ffffff;font-size:14px;font-weight:bold;padding:8px 16px;">参考文献</p>
-  <ul style="margin:0;padding:14px 18px 14px 38px;">
-    <li style="color:#E60014;margin:0 0 8px;font-size:13px;line-height:1.8;word-break:break-all;"><span style="color:#333333;">（組織名）「（文献名）」（<a href="（URL）" target="_blank" rel="noopener" style="color:#E60014;">（URL）</a>）</span></li>
+  <ul style="list-style:disc;margin:0;padding:14px 18px 14px 38px;">
+    <li style="list-style:disc;color:#E60014;margin:0 0 8px;font-size:13px;line-height:1.8;word-break:break-all;"><span style="color:#333333;">（組織名）「（文献名）」（<a href="（URL）" target="_blank" rel="noopener" style="color:#E60014;">（URL）</a>）</span></li>
   </ul>
+</div>
+```
+
+## 注釈（全記事の末尾。参考文献の後・文言は固定）
+
+先方指定の3行を**一字一句このまま**入れる（文言を変えない・省略しない）。
+
+```html
+<div class="article-notes" style="margin:36px 0 0;padding:18px 20px;background:#F7F7F7;border-radius:8px;">
+  <p style="margin:0 0 6px;font-size:13px;line-height:1.8;color:#666666;">※本内容はこちらの記事を執筆した時点での情報をもとに記載しています。</p>
+  <p style="margin:0 0 6px;font-size:13px;line-height:1.8;color:#666666;">※不安な点がありましたら、お近くもしくはかかりつけの医療機関等へ直接ご相談ください。</p>
+  <p style="margin:0;font-size:13px;line-height:1.8;color:#666666;">※本サイトに掲載する情報には十分に注意を払っていますが、その内容について保証するものではありません。</p>
 </div>
 ```
