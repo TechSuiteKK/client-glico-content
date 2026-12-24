@@ -19,7 +19,7 @@
 
 <!-- ▼ Shopify 本文ここから（HTML編集モードで貼り付け）
   ※ img/ の画像はShopifyの「ファイル」にアップロードし、src をアップロード後のURLに差し替える -->
-（リード文 → 監修者情報 → この記事でわかること → 目次 → 本文H2… → よくある質問 → まとめ → 商品情報② → 参考文献 → FAQPage構造化データ）
+（リード文 → この記事でわかること → 目次 → 本文H2… → よくある質問 → まとめ → 商品情報② → 参考文献 → FAQPage構造化データ）
 <!-- ▲ Shopify 本文ここまで -->
 ```
 
@@ -68,7 +68,7 @@
 <span style="background:linear-gradient(transparent 40%, #FAE9DA 40%);"><strong>（強調する一文。）</strong></span>
 ```
 
-## 監修者情報
+## 監修者情報（指定がある場合だけ使う。通常は入れない）
 
 ```html
 <div style="border:1px solid #E60014;border-radius:8px;margin:28px 0 20px;overflow:hidden;">
@@ -267,5 +267,15 @@
   <ul style="margin:0;padding:14px 18px 14px 38px;">
     <li style="color:#E60014;margin:0 0 8px;font-size:13px;line-height:1.8;word-break:break-all;"><span style="color:#333333;">（組織名）「（文献名）」（<a href="（URL）" target="_blank" rel="noopener" style="color:#E60014;">（URL）</a>）</span></li>
   </ul>
+</div>
+```
+
+## 注釈（全記事の末尾。参考文献の後・文言は固定）
+
+```html
+<div class="article-notes" style="margin:36px 0 0;padding:18px 20px;background:#F7F7F7;border-radius:8px;">
+  <p style="margin:0 0 6px;font-size:13px;line-height:1.8;color:#666666;">※本内容はこちらの記事を執筆した時点での情報をもとに記載しています。</p>
+  <p style="margin:0 0 6px;font-size:13px;line-height:1.8;color:#666666;">※不安な点がありましたら、お近くもしくはかかりつけの医療機関等へ直接ご相談ください。</p>
+  <p style="margin:0;font-size:13px;line-height:1.8;color:#666666;">※本サイトに掲載する情報には十分に注意を払っていますが、その内容について保証するものではありません。</p>
 </div>
 ```
