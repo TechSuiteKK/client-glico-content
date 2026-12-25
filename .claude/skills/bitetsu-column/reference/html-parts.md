@@ -10,11 +10,10 @@
 
 記事は1つのHTMLファイルにする。**基準記事（`glico-mockup-html.vercel.app/column-iron-checklist.html`）の外枠をそのまま使う。** 上から、お知らせバー → ヘッダー → パンくず → 本文（`<article class="col-main">`）→ サイドバー（`<aside class="col-side">`）→「読みもの TOPへ戻る」→ ブランドタブ → フッター。
 
-本文の中は、①Shopifyの「画像」欄・「タイトル」欄に入れる部分（タイトル画像・H1）と、②Shopifyの本文に貼る部分に分ける。**Shopifyに貼るのは「本文ここから」〜「本文ここまで」の間だけ。**
+本文の中は、①Shopifyの「画像」欄に入れる部分（タイトル画像）と、②Shopifyの本文に貼る部分に分ける。**Shopifyに貼るのは「本文ここから」〜「本文ここまで」の間だけ。** **H1（記事タイトル）は書かない**（Shopifyの「タイトル」欄の内容が自動でH1として表示されるため。記事HTML・プレビュー用モックにもH1タグを入れない）。
 
 ```html
 <p style="margin:0 0 20px;"><img src="img/NN_title.jpg" alt="（記事タイトル）" width="1536" height="864" style="width:100%;height:auto;display:block;border-radius:8px;"></p>
-（H1）
 <!-- ▲ ここまで -->
 
 <!-- ▼ Shopify 本文ここから（HTML編集モードで貼り付け）
@@ -28,11 +27,9 @@
 - 一覧ページ（`index.html`）のカードはタイトル画像・タイトル・タグ「栄養」
 - **Shopifyに貼る本文は全体を `<div style="max-width:760px;margin:0 auto;letter-spacing:0;">` で囲む**（モックの `.col-main` と同じ最大幅760px・中央寄せ・字間0）。囲まないとPCでテーマ幅いっぱいに広がり、テーマの字間指定で文字の間隔が広がる。
 
-## H1（Shopifyのタイトル欄。プレビュー用）
+## H1（記事タイトル）
 
-```html
-<h1 style="margin:0 0 24px;padding:0 0 14px;border-bottom:3px solid #E60014;font-size:1.7rem;font-weight:bold;line-height:1.45;color:#E60014;">（記事タイトル）</h1>
-```
+**書かない。** Shopifyの「タイトル」欄の内容が自動でH1として表示されるため、記事HTML・プレビュー用モックにもH1タグを入れない。
 
 ## 段落
 
